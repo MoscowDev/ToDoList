@@ -5,6 +5,8 @@ import com.Moscow.ToDoList.dtos.requests.UserRequest;
 import com.Moscow.ToDoList.dtos.responses.ToDoResponse;
 import com.Moscow.ToDoList.dtos.responses.UserResponse;
 
+import java.util.List;
+
 public interface UserService {
     UserResponse addUser(UserRequest userRequest);
 
@@ -13,4 +15,6 @@ public interface UserService {
     UserResponse deleteTask(String email, String taskId);
 
     UserResponse findUserByEmail(String email);
+
+    List<ToDoResponse> viewTasks(String email);
 }

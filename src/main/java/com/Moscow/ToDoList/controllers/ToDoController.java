@@ -18,7 +18,6 @@ public class ToDoController {
         this.toDoService = toDoService;
     }
 
-    // Create a todo for a user
     @PostMapping("/user/{email}")
     public ToDoResponse createTodo(
             @PathVariable String email,
@@ -27,7 +26,6 @@ public class ToDoController {
         return toDoService.createTodo(email, request);
     }
 
-    // Update todo status
     @PatchMapping("/{id}/status")
     public ToDoResponse updateStatus(
             @PathVariable String id,
@@ -36,13 +34,11 @@ public class ToDoController {
         return toDoService.updateStatus(id, status);
     }
 
-    // Get all todos for a user
     @GetMapping("/user/{email}")
     public List<ToDoResponse> getTodosByUser(@PathVariable String email) {
         return toDoService.getTodosByUser(email);
     }
 
-    // Delete a todo
     @DeleteMapping("/{id}")
     public void deleteTodo(@PathVariable String id) {
         toDoService.deleteTodo(id);
