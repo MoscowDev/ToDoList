@@ -7,8 +7,11 @@ import com.Moscow.ToDoList.data.repositories.ToDoRepository;
 import com.Moscow.ToDoList.data.repositories.UserRepository;
 import com.Moscow.ToDoList.dtos.requests.ToDoRequest;
 import com.Moscow.ToDoList.dtos.requests.UserRequest;
+import com.Moscow.ToDoList.dtos.responses.ToDoResponse;
 import com.Moscow.ToDoList.dtos.responses.UserResponse;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -110,5 +113,28 @@ public class UserServiceImpl implements UserService {
 
         return response;
     }
+
+    @Override
+    public List<ToDoResponse> viewTasks(String email) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) {
+            throw new IllegalArgumentException("User not found");
+        }
+
+        return user.getTasks()
+                .stream()
+                .map(task -> {
+                    ToDoResponse response = new ToDoResponse();
+                    response.setId(task.getId());
+                    response.setTitle(task.getTitle());
+                    response.setDescription(task.getDescription());
+                    response.setStatus(task.getStatus());
+                    response.setDueDate(task.getDueDate());
+                    return response;
+                })
+                .toList();
+    }
+
+
 
 }

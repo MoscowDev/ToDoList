@@ -116,4 +116,33 @@ public class UserServiceImplTest {
         assertEquals(ToDoStatus.COMPLETED, taskResponse.getStatus());
     }
 
+    @Test
+    void userCanViewTasks() {
+        UserRequest userRequest = new UserRequest();
+        userRequest.setName("Moses");
+        userRequest.setEmail("moses@gmail.com");
+        userRequest.setPassword("1234");
+        userService.addUser(userRequest);
+
+        ToDoRequest task1 = new ToDoRequest();
+        task1.setTitle("Learn Spring");
+        task1.setDescription("Spring Boot basics");
+        task1.setStatus(ToDoStatus.PENDING);
+        userService.addTask("moses@gmail.com", task1);
+
+        ToDoRequest task2 = new ToDoRequest();
+        task2.setTitle("Learn MongoDB");
+        task2.setDescription("MongoDB fundamentals");
+        task2.setStatus(ToDoStatus.PENDING);
+        userService.addTask("moses@gmail.com", task2);
+
+        var tasks = userService.viewTasks("moses@gmail.com");
+
+        assertEquals(2, tasks.size());
+        assertEquals("Learn Spring", tasks.get(0).getTitle());
+        assertEquals("Learn MongoDB", tasks.get(1).getTitle());
+    }
+
+
+
 }
